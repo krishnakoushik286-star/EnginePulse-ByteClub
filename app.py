@@ -24,19 +24,36 @@ with open(ROOT / "models" / "confidence.json") as file:
 error_margin = confidence["error_margin"]
 
 # Load datasets
-df = pd.read_csv(ROOT / "data" / "predictions.csv")
+benchmark_df = pd.read_csv(
+    ROOT / "data" / "predictions.csv"
+)
+
+df = benchmark_df.copy()
+
+if "uploaded_predictions" in st.session_state:
+    df = st.session_state["uploaded_predictions"].copy()
 
 sensor_path = ROOT / "data" / "processed_test.csv"
 
-if sensor_path.exists():
+if "uploaded_sensors" in st.session_state:
+
+    sensors = st.session_state["uploaded_sensors"].copy()
+
+    st.sidebar.success(
+        "Uploaded sensor data connected"
+    )
+
+elif sensor_path.exists():
+
     sensors = pd.read_csv(sensor_path)
+
 else:
+
     sensors = pd.DataFrame()
 
     st.sidebar.info(
         "Cloud Mode: Upload sensor data to enable live monitoring."
     )
-
 # Calculate health index
 df["Health"] = (
     df["predicted_RUL"] / 125 * 100
@@ -935,12 +952,19 @@ elif page == "Cost Simulator":
 
 elif page == "Model Predictions":
 
+    df = benchmark_df.copy()
+
+    df["Health"] = (
+        df["predicted_RUL"] / 125 * 100
+    ).clip(0, 100).round(1)
+
+    df["Status"] = df["predicted_RUL"].apply(get_status)
+
     st.title("AI Model Performance")
 
     st.caption(
-        "Evaluation using NASA C-MAPSS FD001 test data"
+        "Evaluation using NASA C-MAPSS FD001"
     )
-
     errors = (
         df["predicted_RUL"] - df["actual_RUL"]
     )

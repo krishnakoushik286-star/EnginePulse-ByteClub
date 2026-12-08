@@ -180,6 +180,9 @@ def upload_page():
             ):
 
                 results, elapsed = predict_engines(data)
+            st.session_state["uploaded_sensors"] = data.copy()
+            st.session_state["uploaded_predictions"] = results.copy()
+            st.session_state["processing_time"] = elapsed
 
             st.success("AI analysis completed!")
 
