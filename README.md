@@ -81,7 +81,42 @@ The historical early-warning evaluation detected 30 of 33 eligible at-risk engin
 
 ## System Architecture
 
-Sensor Dataset → Data Preprocessing → Feature Engineering → LightGBM Model → RUL Prediction → Risk Classification → Maintenance Recommendations → Interactive Dashboard
+```mermaid
+flowchart TD
+    A[NASA FD001 Dataset] --> C[Data Preprocessing]
+    B[User CSV Upload] --> C
+    C --> D[Missing Value Handling]
+    D --> E[Feature Engineering]
+    E --> F[LightGBM AI Model]
+    F --> G[Remaining Useful Life Prediction]
+
+    G --> H[Prediction Uncertainty]
+    G --> I[Engine Health Index]
+    G --> J[Risk Classification]
+
+    J --> K[Healthy]
+    J --> L[Warning]
+    J --> M[Critical]
+
+    K --> N[Maintenance Planner]
+    L --> N
+    M --> N
+
+    H --> O[EnginePulse Dashboard]
+    I --> O
+    N --> O
+    N --> P[Maintenance Cost Simulator]
+    P --> O
+
+    style A fill:#1e293b,color:#fff
+    style B fill:#1e293b,color:#fff
+    style F fill:#f59e0b,color:#000
+    style G fill:#f59e0b,color:#000
+    style K fill:#16a34a,color:#fff
+    style L fill:#d97706,color:#fff
+    style M fill:#dc2626,color:#fff
+    style O fill:#111827,color:#fbbf24,stroke:#f59e0b
+```
 
 ## Project Structure
 
@@ -113,7 +148,7 @@ Install Python dependencies:
 ```bash
 pip install -r requirements.txt
 ```
-
+Sensor Dataset → Data Preprocessing → Feature Engineering → LightGBM Model → RUL Prediction → Risk Classification → Maintenance Recommendations → Interactive Dash
 Download the NASA FD001 dataset and place the required files inside the data folder.
 
 Run the preprocessing and model training pipeline:
