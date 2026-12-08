@@ -9,9 +9,9 @@ AI-Powered Predictive Maintenance System
 - Team: ByteClub
 - Problem Statement: PS-09
 - Domain: Manufacturing & Industry 4.0
-- Team Leader: [Enter name]
-- Team Members: [Enter names and roll numbers]
-- College: [Enter college name]
+- Team Leader: [D krishna koushik and 25ATA05286]
+- Team Members: [P Tharun Kumar, 25ATA05415 ] [B.Syam Kumar , 25ATA05404] [S.Jagadish, 25ATA05050] [G.Mouna varshini, 25ATA05004] [P Venkata Jahnavi, 25ATA05214] [Ilaiya sree, 26ATA05l26] [Afifa , 25ATA05052]
+- College: [GPCET]
 
 ## Project Overview
 
