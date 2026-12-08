@@ -31,18 +31,35 @@ def upload_page():
         "operating cycles and compatible sensor readings."
     )
 
-    # Sample dataset
-    sample = pd.read_csv(
-        ROOT / "data" / "processed_test.csv"
-    )
 
-    st.download_button(
-        "Download Sample Sensor Dataset",
-        sample.to_csv(index=False),
-        file_name="EnginePulse_Sample.csv",
-        mime="text/csv"
-    )
+        # Sample dataset
+    sample_path = ROOT / "data" / "processed_test.csv"
 
+    if sample_path.exists():
+        sample = pd.read_csv(sample_path)
+
+        st.download_button(
+            "Download Sample Sensor Dataset",
+            sample.to_csv(index=False),
+            file_name="EnginePulse_Sample.csv",
+            mime="text/csv"
+        )
+
+    else:
+        st.info(
+            "Cloud Mode: Upload your own compatible sensor CSV file."
+        )
+
+        template = pd.DataFrame(
+            columns=["engine_id", "cycle"] + REQUIRED_SENSORS
+        )
+
+        st.download_button(
+            "Download CSV Template",
+            template.to_csv(index=False),
+            file_name="EnginePulse_Template.csv",
+            mime="text/csv"
+        )
     uploaded_file = st.file_uploader(
         "Upload Engine Sensor Data",
         type=["csv"]

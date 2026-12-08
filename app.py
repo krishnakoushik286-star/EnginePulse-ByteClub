@@ -25,7 +25,17 @@ error_margin = confidence["error_margin"]
 
 # Load datasets
 df = pd.read_csv(ROOT / "data" / "predictions.csv")
-sensors = pd.read_csv(ROOT / "data" / "processed_test.csv")
+
+sensor_path = ROOT / "data" / "processed_test.csv"
+
+if sensor_path.exists():
+    sensors = pd.read_csv(sensor_path)
+else:
+    sensors = pd.DataFrame()
+
+    st.sidebar.info(
+        "Cloud Mode: Upload sensor data to enable live monitoring."
+    )
 
 # Calculate health index
 df["Health"] = (
@@ -338,6 +348,10 @@ if page == "Overview":
 # ==================================================
 
 elif page == "Live AI Monitoring":
+    if sensors.empty:
+        st.warning("Sensor dataset is unavailable in cloud mode.")
+        st.info("Please visit Upload Sensor Data to analyse your engine readings.")
+        st.stop()
 
     st.title("Live AI Monitoring")
 
@@ -479,6 +493,10 @@ elif page == "Live AI Monitoring":
 # ==================================================
 
 elif page == "Engine Monitoring":
+    if sensors.empty:
+        st.warning("Engine sensor history is unavailable in cloud mode.")
+        st.info("Use Upload Sensor Data to generate engine predictions.")
+        st.stop()
 
     st.title("Engine Monitoring")
 
