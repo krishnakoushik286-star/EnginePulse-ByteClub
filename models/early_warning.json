@@ -1,0 +1,10 @@
+{
+    "total_test_engines": 100,
+    "eligible_engines": 33,
+    "detected_engines": 30,
+    "missed_engines": 3,
+    "historical_detection_rate": 90.91,
+    "average_warning_lead_cycles": 42.07,
+    "warning_threshold": 50,
+    "minimum_lead_time": 5
+}

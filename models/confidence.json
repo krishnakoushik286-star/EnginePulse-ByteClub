@@ -1,0 +1,6 @@
+{
+    "error_margin": 77.44,
+    "validation_percentile": 90,
+    "validation_engines": 20,
+    "validation_mae": 29.31
+}

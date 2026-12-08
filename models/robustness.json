@@ -1,0 +1,13 @@
+{
+    "normal_engines": 100,
+    "missing_data_engines": 100,
+    "noisy_data_engines": 100,
+    "normal_processing_time": 0.24146699998527765,
+    "missing_processing_time": 0.27316829981282353,
+    "noisy_processing_time": 0.2505260999314487,
+    "missing_data_rul_change": 2.4059999999999997,
+    "noisy_data_rul_change": 1.5049000000000003,
+    "normal_rmse": 19.829794300496413,
+    "missing_data_rmse": 20.862291532811057,
+    "noisy_data_rmse": 19.749696276145613
+}

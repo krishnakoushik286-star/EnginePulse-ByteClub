@@ -1,0 +1,17 @@
+{
+    "engines_tested": 100,
+    "rmse": 19.83,
+    "mae": 14.75,
+    "nasa_score": 744.09,
+    "warning_threshold_cycles": 50,
+    "actual_at_risk_engines": 33,
+    "correctly_detected": 30,
+    "missed_at_risk_engines": 3,
+    "false_alerts": 1,
+    "true_negatives": 66,
+    "at_risk_detection_rate": 90.91,
+    "alert_precision": 96.77,
+    "classification_accuracy": 96.0,
+    "baseline_rmse": 39.85,
+    "rmse_improvement_percent": 50.24
+}
